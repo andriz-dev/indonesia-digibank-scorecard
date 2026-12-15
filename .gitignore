@@ -1,0 +1,15 @@
+# Python's private package box and caches (rebuilt on each computer)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Mac system files
+.DS_Store
+
+# Bank report PDFs: link to them in source_url instead (copyright and size)
+*.pdf
+
+# Secrets: never commit these
+.env
+.streamlit/secrets.toml
