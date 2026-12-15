@@ -1,0 +1,33 @@
+metric,kind,statement,unit,applies_to,pillar,direction,band_low,band_high,cap,plausible_min,plausible_max,label_hint,sharia_label_hint,label_from_2026q3,formula,description
+total_assets,entered,balance_sheet,idr_mn,all,,input,,,,100000,2000000000,Total Aset,Total Aset,,,Total assets.
+gross_loans,entered,balance_sheet,idr_mn,all,,input,,,,10000,2000000000,Kredit yang diberikan,"Pembiayaan (all financing lines: murabahah, mudharabah, musyarakah, etc.)",,,"Gross loans before allowance. If only sub-lines are printed, add them and note it. Sharia: total financing."
+loan_loss_allowance,entered,balance_sheet,idr_mn,all,,input,,,,0,200000000,Cadangan kerugian penurunan nilai aset keuangan - kredit yang diberikan,Cadangan kerugian penurunan nilai - pembiayaan,,,Loan loss allowance (CKPN) on loans only. Enter as a positive number even if printed in brackets.
+deposits_current,entered,balance_sheet,idr_mn,all,,input,,,,0,2000000000,Giro,Giro (wadiah / mudharabah),,,Current accounts from third parties.
+deposits_savings,entered,balance_sheet,idr_mn,all,,input,,,,0,2000000000,Tabungan,Tabungan (wadiah / mudharabah),,,Savings accounts from third parties.
+deposits_time,entered,balance_sheet,idr_mn,all,,input,,,,0,2000000000,Simpanan berjangka,Deposito (mudharabah),,,Time deposits from third parties.
+total_equity,entered,balance_sheet,idr_mn,all,,input,,,,100000,500000000,Total Ekuitas,Total Ekuitas,,,Total equity.
+interest_income_ytd,entered,income_statement_ytd,idr_mn,all,,input,,,,0,200000000,Pendapatan bunga,Pendapatan dari penyaluran dana,,,Interest income year-to-date. Sharia: income from financing.
+interest_expense_ytd,entered,income_statement_ytd,idr_mn,all,,input,,,,0,100000000,Beban bunga,Bagi hasil untuk pemilik dana investasi,,,Interest expense year-to-date as a positive number. Sharia: profit sharing paid to depositors.
+provision_expense_ytd,entered,income_statement_ytd,idr_mn,all,,input,,,,-10000000,100000000,Kerugian penurunan nilai aset keuangan (impairment),Beban kerugian penurunan nilai aset keuangan,,,Impairment (provision) expense year-to-date as a positive number. A net reversal is negative.
+net_profit_ytd,entered,income_statement_ytd,idr_mn,all,,input,,,,-20000000,200000000,Laba (rugi) tahun berjalan,Laba (rugi) tahun berjalan,,,Net profit after tax year-to-date. A loss is negative (minus sign).
+car_pct,entered,ratios_table,pct,all,capital,higher,,,30,8,1500,KPMM (Kewajiban Penyediaan Modal Minimum),KPMM (Kewajiban Penyediaan Modal Minimum),,,Capital adequacy ratio. Capped at 30 before scoring.
+npl_gross_pct,entered,ratios_table,pct,all,asset_quality,lower,,,,0,30,NPL gross,NPF gross,,,Gross non-performing loans ratio. Sharia: NPF gross.
+npl_net_pct,entered,ratios_table,pct,all,,context,,,,0,20,NPL net,NPF net,,,Net non-performing loans ratio. Shown for context.
+roa_pct,entered,ratios_table,pct,all,profitability,higher,,,,-30,20,Return on Asset (ROA),Return on Asset (ROA),,,Return on assets as reported. OJK basis: pre-tax and already annualized. Never annualize again.
+roe_pct,entered,ratios_table,pct,all,profitability,higher,,,,-150,60,Return on Equity (ROE),Return on Equity (ROE),,,Return on equity as reported. Already annualized.
+nim_pct,entered,ratios_table,pct,conventional,,context,,,,0,40,Net Interest Margin (NIM),,,,Net interest margin as reported (conventional banks only). Feeds nim_scoring.
+nom_pct,entered,ratios_table,pct,sharia,,context,,,,-30,30,,Net Operating Margin (NOM),,,Sharia only. NOM is NOT comparable to NIM: shown for context.
+bopo_pct,entered,ratios_table,pct,all,efficiency,lower,,,,20,500,BOPO (Beban Operasional terhadap Pendapatan Operasional),BOPO (Beban Operasional terhadap Pendapatan Operasional),,,Operating expenses to operating income.
+ldr_pct,entered,ratios_table,pct,all,funding,band,80,92,,10,300,LDR (Loan to Deposit Ratio),FDR (Financing to Deposit Ratio),,,Loan to deposit ratio. Scored with a target band of 80 to 92.
+cir_pct,entered,ratios_table,pct,all,,context,,,,10,500,CIR (Cost to Income Ratio),CIR (Cost to Income Ratio),,,Cost to income ratio if printed. Context only; BOPO is the scored efficiency metric.
+customers,entered,investor_deck,count_mn,all,,context,,,,0.01,200,Jumlah nasabah / customers,Jumlah nasabah / customers,,,Customer count in millions from investor decks or press releases. Definitions differ across banks: context only. Write the bank's definition in notes.
+deposits_total,computed,computed,idr_mn,all,,input,,,,,,,,,deposits_current + deposits_savings + deposits_time,Third-party funds (DPK).
+loan_growth_yoy,computed,computed,pct,all,growth,higher,,,,,,,,,gross_loans / gross_loans same quarter last year - 1,Year-on-year loan growth.
+deposit_growth_yoy,computed,computed,pct,all,growth,higher,,,,,,,,,deposits_total / deposits_total same quarter last year - 1,Year-on-year deposit growth.
+customer_growth_yoy,computed,computed,pct,all,,context,,,,,,,,,customers / customers same quarter last year - 1,Year-on-year customer growth. Context only.
+casa_ratio,computed,computed,pct,all,funding,higher,,,,,,,,,(deposits_current + deposits_savings) / deposits_total,Share of cheap current and savings deposits.
+cost_of_funds,computed,computed,pct,all,funding,lower,,,,,,,,,annualized interest_expense_ytd / average deposits_total,Approximate: interest expense also includes non-deposit funding.
+cost_of_credit,computed,computed,pct,all,asset_quality,lower,,,,,,,,,annualized provision_expense_ytd / average gross_loans,Credit cost.
+coverage_ratio,computed,computed,pct,all,asset_quality,higher,,,300,,,,,,loan_loss_allowance / (npl_gross_pct / 100 * gross_loans),Loan loss coverage of NPLs. Capped at 300 before scoring.
+nim_equivalent,computed,computed,pct,sharia,,context,,,,,,,,,annualized (interest_income_ytd - interest_expense_ytd) / average total_assets,Approximate NIM for sharia banks (uses total assets not earning assets). Flagged in the app.
+nim_scoring,computed,computed,pct,all,profitability,higher,,,,,,,,,nim_pct for conventional banks; nim_equivalent for sharia banks,Margin metric used for scoring.
