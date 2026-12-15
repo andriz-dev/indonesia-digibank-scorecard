@@ -1,0 +1,9 @@
+bank,name,listed,sharia,ecosystem_backed,ecosystem_type,ecosystem_partner,is_benchmark,ownership_source_url,notes
+ARTO,PT Bank Jago Tbk,yes,no,yes,platform,GoTo,no,,Starting hypothesis: verify shareholder list in latest annual report
+BBYB,PT Bank Neo Commerce Tbk,yes,no,yes,fintech_lender,Akulaku,no,,Starting hypothesis: verify shareholder list in latest annual report
+BBHI,PT Allo Bank Indonesia Tbk,yes,no,yes,conglomerate,CT Corp,no,,Starting hypothesis: verify shareholder list in latest annual report
+AMAR,PT Bank Amar Indonesia Tbk,yes,no,no,,,no,,Starting hypothesis: verify shareholder list in latest annual report
+AGRO,PT Bank Raya Indonesia Tbk,yes,no,yes,bank_group,BRI,no,,Starting hypothesis: verify shareholder list in latest annual report
+BANK,PT Bank Aladin Syariah Tbk,yes,yes,to_verify,,Alfamart (verify),no,,Check whether Alfamart is a shareholder or only a partner
+SUPA,PT Super Bank Indonesia Tbk,yes,no,yes,platform,Emtek / Grab / KakaoBank,no,,Starting hypothesis: verify shareholder list in latest annual report
+BBSI,PT Krom Bank Indonesia Tbk,yes,no,yes,fintech_lender,Kredivo,no,,Starting hypothesis: verify shareholder list in latest annual report
