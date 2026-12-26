@@ -1,33 +1,26 @@
 # Data Collection Guide
 
-How to fill `data/raw/observations.csv` by hand, one bank-quarter at a time.
+How numbers get from a bank's PDF into `data/raw/observations.csv`, one report at a time.
+**Claude reads, the owner verifies.**
 
-## 1. What you are filling in
+## 1. What gets filled in
 
-- The file already has **880 rows**, one per number. You never add or delete rows.
+- The file has **880 rows**, one per number. Rows are never added or deleted.
 - Each bank has **110 rows**: 21 numbers × 5 quarters, plus 5 baseline numbers for December 2024.
-- For each row you fill **four cells**: `value`, `source_url`, `source_page`, `reported_label`.
-  Use `notes` only when something needs explaining.
-- The rows for one bank-quarter follow the order of the report itself: balance sheet,
-  then income statement, then the ratios table, then customers.
-- Expect about 30 minutes per bank-quarter at first and about 15 once you know the layout.
+- Each number is stored with `source_url`, `source_page` and `reported_label`, so anyone can
+  find it again. `notes` is used only when something needs explaining.
 
-## 2. One-time Google Sheets setup
+## 2. How each report is processed
 
-1. Go to sheets.google.com and create a blank spreadsheet. Name it `digibank observations`.
-2. **File → Settings → General → Locale: United States** → Save.
-   (This stops Sheets using Indonesian commas for decimals.)
-3. **File → Import → Upload** → pick `data/raw/observations.csv` from your project folder.
-   - Import location: **Replace spreadsheet**
-   - Separator type: **Comma**
-   - **Untick "Convert text to numbers, dates, and formulas"**. This is important: it keeps
-     every cell exactly as you type it, so `2025Q3` stays `2025Q3` and `4.25` stays `4.25`.
-4. **View → Freeze → 1 row**, so the column names stay visible as you scroll.
-5. **Data → Create a filter.** Use the filter arrows on `bank` and `quarter` to show only
-   the bank-quarter you are working on.
+1. **Owner:** download the report PDF (section 3), upload it in the Claude session, and
+   paste the link it came from.
+2. **Claude:** read the 21 numbers using the rules in sections 4 to 6, and show them in a table
+   with the printed label and page number. Anything unclear is listed as a question.
+3. **Owner:** compare the table with the PDF (section 7) and reply with corrections or "confirmed".
+4. **Claude:** save the numbers, run the data check, and commit. Nothing is committed before
+   the owner confirms.
 
-From now on, this Google Sheet is your working copy. Only you edit it, and you copy it back
-into the project after each session (section 7). Nobody else edits `observations.csv`.
+PDFs are never stored in the project.
 
 ## 3. Finding the reports
 
@@ -58,7 +51,7 @@ web.archive.org ("Save Page Now") so a copy survives if the bank reorganizes its
    column for the report's own date.
 3. **Rupiah in millions, as printed.** Check the header says "dalam jutaan Rupiah". Copy the
    number without separators: `21.450.332` becomes `21450332`. If a report is in another unit,
-   stop and ask before entering it.
+   stop and resolve it before entering anything.
 4. **Percentages without the % sign.** `4,25%` becomes `4.25`.
 5. **Dot for decimals, no thousand separators.** Never a comma.
 6. **Negatives with a minus sign.** A loss printed as `(1.234)` becomes `-1234`.
@@ -70,8 +63,8 @@ web.archive.org ("Save Page Now") so a copy survives if the bank reorganizes its
    (for example: `NOT_DISCLOSED: no CIR in ratios table`).
 10. **Never guess.** If you are unsure, leave the value empty and write a question in `notes`.
 11. **Sub-lines without a total.** If an item (for example loans) is split into sub-lines and
-    no total is printed, add the sub-lines yourself and write `sum of lines a-c` in `notes`.
-    This is the only arithmetic you ever do.
+    no total is printed, add the sub-lines and write `sum of lines a-c` in `notes`.
+    This is the only arithmetic done at this stage.
 12. **reported_label:** copy the line name exactly as printed (for example
     `Kredit yang diberikan`). This is how we track the 2026Q3 format change.
 
@@ -148,35 +141,12 @@ which often signals a wrong line.
 **Restated numbers.** If a later report shows a different number for an earlier quarter,
 keep the number from that quarter's own report and mention the restatement in `notes`.
 
-## 7. After each session: save, check, commit
+## 7. How to verify
 
-1. In Google Sheets: **File → Download → Comma-separated values (.csv)**.
-2. The file lands in Downloads with a name like `digibank observations - Sheet1.csv`.
-   Rename it to `observations.csv`.
-3. Move it into your project's `data/raw/` folder and choose **Replace**.
-4. In VS Code's terminal (inside the project folder, with the virtual environment on):
-
-   ```bash
-   python3 check_data.py
-   ```
-
-5. Fix any **ERRORS** in Google Sheets, then repeat steps 1–4. Look at each **WARNING**
-   against the PDF. Many will be fine (digital banks do grow fast).
-6. In GitHub Desktop: write a commit message such as `Enter ARTO 2025Q3 and 2025Q4 data`,
-   click **Commit to main**, then **Push origin**.
-
-## 8. Quality check before moving on to the next bank
-
-Pick 5 random filled rows for the bank you just finished, open the source link and page,
-and confirm the number. If any is wrong, check that whole bank-quarter again.
-
-## 9. Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Numbers show as `1.23E+07` | You imported with "convert text to numbers" ticked. Re-import with it unticked. |
-| `2025Q3` became a date | Same cause: re-import with conversion unticked. |
-| Check says "Row missing" | A row was deleted in Sheets. **Edit → Undo**, or copy it back from the previous `observations.csv` on GitHub. |
-| Check says "columns are wrong" | A column was renamed, added or deleted. The header must be exactly: `bank,quarter,metric,value,unit,source_url,source_page,reported_label,notes`. |
-| `python3: command not found` | Python isn't installed or the terminal was opened before installing. Reinstall, then open a new terminal. |
-| The report shows consolidated figures only | Use them, and write `consolidated only` in notes. |
+- **First report for each bank:** check all the numbers. This is also how you learn the layout.
+- **After that:** pick at least 5 numbers yourself, plus every warning and every unclear item.
+- For each one, open the page shown in the table and check four things: the right **line**,
+  the right **column** (Individual, current date), the right **digits**, and the **minus sign**.
+- If any number is wrong, the whole report is read and checked again.
+- Then use your fintech lens: does the number make sense for this bank? If it looks odd, say
+  so even if it matches the PDF. That is often where the interesting findings are.

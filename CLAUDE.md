@@ -9,8 +9,8 @@ Audience: consulting and fintech recruiters. Full plan and decisions log:
 docs/PROJECT_PLAN.md.
 
 ## Working with the owner
-- The owner is a FinTech student with NO coding background, on a Mac, using Google Sheets
-  for data entry, with about 5 hours per week. Explain every technical choice in plain
+- The owner is a FinTech student with NO coding background, on a Mac, with about
+  5 hours per week. Explain every technical choice in plain
   language, one step at a time, and say what a command does before asking them to run it.
 - The project runs entirely in Claude sessions: Claude writes and runs all code, tests and
   git, and shows results in chat (tables, screenshots). Never require the owner to install
@@ -32,7 +32,7 @@ docs/PROJECT_PLAN.md.
 - check_data.py: the owner's "check my data" command (`python3 check_data.py`).
 - scorecard/: all logic. config.py (scope: banks file, quarters, baseline rows),
   load.py (reading CSVs), template.py (builds the blank template), validate.py (checks).
-- data/raw/observations.csv: hand-entered numbers. The ONLY place numbers are typed.
+- data/raw/observations.csv: numbers copied from reports. The ONLY place data is entered.
 - data/raw/banks.csv: one row per bank with ecosystem tags.
 - data/reference/metric_dictionary.csv: single source of truth for metric names, units,
   pillars, scoring direction, bands, caps, plausible ranges and Indonesian label hints.
@@ -46,6 +46,17 @@ docs/PROJECT_PLAN.md.
 - Build the blank template (refuses to overwrite an existing file):
   `python3 -m scorecard.template`
 
+## Data entry workflow (Claude reads, owner verifies)
+1. The owner uploads a report PDF in chat and gives the link it came from. If the link is
+   missing, ask for it; never guess a source_url.
+2. Claude reads the PDF (visually checking the page image, not only extracted text), and
+   shows a table: metric, value, printed label, page. Unclear items are listed as questions.
+3. The owner checks the table against the PDF: all numbers for each bank's first report,
+   then at least 5 per report plus every warning and unclear item.
+4. Only after the owner confirms does Claude commit the numbers. Unconfirmed numbers are
+   never committed. Any error found means re-checking that whole report.
+- PDFs stay outside the repo.
+
 ## Data rules
 - Long format: bank | quarter | metric | value | unit | source_url | source_page |
   reported_label | notes. Every non-blank value MUST have a source_url.
@@ -56,8 +67,8 @@ docs/PROJECT_PLAN.md.
 - Rupiah in millions as printed (unit idr_mn). Percentages as 4.25, never 0.0425 or "4.25%".
 - Dot decimal, no thousand separators, minus sign for negatives (never brackets).
 - Blank value = not collected yet. notes starting "NOT_DISCLOSED" = bank does not report it.
-- If a report splits an item into sub-lines without a total, the owner adds them and
-  writes "sum of lines ..." in notes. This is the only arithmetic done by hand.
+- If a report splits an item into sub-lines without a total, add them and write
+  "sum of lines ..." in notes. This is the only arithmetic done at data entry.
 - Income-statement items are stored YTD (year-to-date) as printed. Only code annualizes.
 - Ratios from the OJK ratios table (ROA, ROE, NIM, BOPO) are already annualized:
   NEVER annualize them again. OJK ROA is pre-tax.
