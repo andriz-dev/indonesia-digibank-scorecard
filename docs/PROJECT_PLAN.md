@@ -29,6 +29,7 @@ banks or by banks with strong standalone fundamentals?
 | 9 | Customers | Collected and shown for context only; never scored (definitions differ across banks). |
 | 10 | Derived instead of typed | Total deposits (DPK) and NPL amount are calculated by code, not typed, to reduce data entry and errors. |
 | 11 | Owner setup | Mac, Google Sheets for data entry, about 5 hours per week. |
+| 12 | Working mode | Everything runs in Claude sessions; no laptop setup needed. Claude handles code, tests and git. The owner gives the fintech view in short feedback rounds, and Claude explains each piece in simple terms. |
 
 ## 3. Banks in scope
 
@@ -125,9 +126,9 @@ See `data/reference/metric_dictionary.csv` for the full metric list and
 
 | Weeks | Phase | Claude builds | Owner does | Done when |
 |---|---|---|---|---|
-| 1 | 0. Foundations | Folders, CLAUDE.md, banks.csv, metric dictionary, blank template, data guide, data checker with tests | Mac setup; verify ecosystem tags; bookmark each bank's report page | Tests pass; owner can run `python3 check_data.py` |
+| 1 | 0. Foundations | Folders, CLAUDE.md, banks.csv, metric dictionary, blank template, data guide, data checker with tests | Verify ecosystem tags; find each bank's report page | Tests pass; data check shows zero errors |
 | 2–3 | 0. Pilot data | Fixes to template/guide from pilot feedback | Enter ARTO and AMAR, all quarters | Data check has zero errors; 10 random numbers re-checked against PDFs |
-| 4–5 | 1. MVP app | Derived metrics with tests; app with table, bank profile, charts 1–3; deploy to Streamlit Cloud | Run app locally; reproduce 3 derived metrics in Excel | App matches Excel; live link works |
+| 4–5 | 1. MVP app | Derived metrics with tests; app with table, bank profile, charts 1–3; deploy to Streamlit Cloud | Review the app from screenshots and the live link; reproduce 3 derived metrics in a spreadsheet | App matches the spreadsheet; live link works |
 | 5–8 | 3. Full data | Coverage view; extra checks as needed | Enter the other 6 banks (about 1 per week) | ≥ 90% of rows filled per bank; dataset tagged v1.0 |
 | 7–9 | 2. Scoring | Normalization, pillars, composite, sliders, "why this rank" view, methodology page | Pick default weights; build scoring hand-check in Excel | Excel = Python to 2 decimals |
 | 10–12 | 4. Memo & README | README structure, chart exports, memo template | Write the findings (Claude edits) | A non-finance reader can restate the answer in 3 minutes |

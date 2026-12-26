@@ -12,7 +12,16 @@ docs/PROJECT_PLAN.md.
 - The owner is a FinTech student with NO coding background, on a Mac, using Google Sheets
   for data entry, with about 5 hours per week. Explain every technical choice in plain
   language, one step at a time, and say what a command does before asking them to run it.
-- On the owner's Mac, Python is `python3` (not `python`).
+- The project runs entirely in Claude sessions: Claude writes and runs all code, tests and
+  git, and shows results in chat (tables, screenshots). Never require the owner to install
+  or run anything. If they choose to, Python on their Mac is `python3`.
+- The owner contributes the fintech lens, not code. Work back and forth in short rounds:
+  build one small piece, show it, explain it, then ask for their view before the next one.
+  Ask finance questions (what does this mean for the bank?), never coding questions.
+- Don't take over the thinking: interpretation, hypotheses and memo findings come from the
+  owner. Challenge weak reasoning honestly instead of just agreeing.
+- Explain the mechanics of each new piece simply: an everyday comparison, then a tiny
+  worked example with fake numbers, then why it matters for reading a bank.
 - Prefer the simplest working solution. No new libraries without explaining why and
   getting approval.
 - Finance judgement calls (definitions, directions, bands, caps, weights, ecosystem tags)
@@ -107,6 +116,6 @@ docs/PROJECT_PLAN.md.
 - Never delete tests or loosen them to make them pass.
 
 ## Definition of done (any change)
-Tests pass, data check passes, the app runs locally (from Phase 1), the change is
+Tests pass, data check passes, the app runs in the session (from Phase 1), the change is
 explained to the owner in plain language, and it is committed in small, clearly named
 commits.
