@@ -91,7 +91,7 @@ ARTO,2026Q2,nim_pct,8.48,pct,https://www.jago.com/id/transparency/hubungan-inves
 ARTO,2026Q2,bopo_pct,89.72,pct,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Beban Operasional terhadap Pendapatan Operasional (BOPO),
 ARTO,2026Q2,ldr_pct,96.31,pct,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Loan to Deposit Ratio (LDR),
 ARTO,2026Q2,cir_pct,56.39,pct,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Cost to Income Ratio (CIR),
-ARTO,2026Q2,customers,,count_mn,,,,
+ARTO,2026Q2,customers,20.1,count_mn,https://www.jago.com/en/transparency/hubungan-investor/corporate-presentation/14,9,Nasabah Digital Banking & Kredit (Jun 2026),digital banking and credit customers; includes 14.7 million Jago App users
 ARTO,2026Q3,total_assets,42102096,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,TOTAL ASET,
 ARTO,2026Q3,gross_loans,27875616,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Kredit yang diberikan + Pembiayaan syariah,sum of lines 27222334 + 653282 (includes sharia unit)
 ARTO,2026Q3,loan_loss_allowance,763224,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Cadangan kerugian penurunan nilai aset keuangan: b. Kredit yang diberikan dan pembiayaan syariah,
