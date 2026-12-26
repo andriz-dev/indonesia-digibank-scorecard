@@ -1,9 +1,9 @@
 bank,quarter,metric,value,unit,source_url,source_page,reported_label,notes
-ARTO,2024Q4,total_assets,,idr_mn,,,,
-ARTO,2024Q4,gross_loans,,idr_mn,,,,
-ARTO,2024Q4,deposits_current,,idr_mn,,,,
-ARTO,2024Q4,deposits_savings,,idr_mn,,,,
-ARTO,2024Q4,deposits_time,,idr_mn,,,,
+ARTO,2024Q4,total_assets,28542712,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,TOTAL ASET,
+ARTO,2024Q4,gross_loans,17701486,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Kredit yang diberikan + Pembiayaan syariah,sum of lines 17644044 + 57442 (includes sharia unit)
+ARTO,2024Q4,deposits_current,5095861,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Giro,
+ARTO,2024Q4,deposits_savings,4862006,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Tabungan,
+ARTO,2024Q4,deposits_time,8847963,idr_mn,https://www.jago.com/id/transparency/hubungan-investor/laporan-keuangan/6,1,Simpanan berjangka,includes mudharabah deposits of the sharia unit
 ARTO,2025Q3,total_assets,,idr_mn,,,,
 ARTO,2025Q3,gross_loans,,idr_mn,,,,
 ARTO,2025Q3,loan_loss_allowance,,idr_mn,,,,
