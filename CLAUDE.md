@@ -76,6 +76,13 @@ docs/PROJECT_PLAN.md.
 - Sharia bank (BANK): NPF goes in npl_gross_pct/npl_net_pct, FDR in ldr_pct, total
   financing in gross_loans. NOM is NOT NIM: it goes in nom_pct (context only). Scoring
   uses nim_equivalent for sharia banks, flagged as approximate.
+- Conventional banks with a sharia unit (e.g. ARTO): include the sharia lines in loans,
+  deposits, interest income and interest expense (mudharabah time deposits go in
+  deposits_time). List the added lines in notes.
+- The full financial statements (Laporan Keuangan) are a different document from the
+  Laporan Publikasi: they lack ROA, ROE, NIM, BOPO and LDR, which must come from the latter.
+  When both are available, compare the numbers and tell the owner about any difference.
+- source_page = the PDF viewer's page number, not the number printed on the page.
 - Format change from 2026Q3 (POJK 18/2025): metric names never change; the printed label
   goes in reported_label, and the dictionary's label_from_2026q3 column records the mapping.
 - customers is context only: never scored.

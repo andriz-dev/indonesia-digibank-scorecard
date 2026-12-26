@@ -28,6 +28,14 @@ Each bank publishes a quarterly published report (**Laporan Publikasi**, sometim
 "Laporan Keuangan Publikasi Triwulanan"), usually on its website under **Hubungan Investor /
 Investor Relations → Laporan Keuangan**. OJK also hosts banks' published reports on its website.
 
+**Three documents that look alike:**
+
+| Document | How to recognize it | Use |
+|---|---|---|
+| Laporan Publikasi Triwulanan | A few pages of plain tables, including a ratios table (KPMM, ROA, ROE, NIM, BOPO, LDR) | The main source |
+| Laporan Keuangan (full financial statements) | Often 100+ pages with notes ("Catatan atas Laporan Keuangan") | Rupiah figures, CAR and NPL; does not have the other ratios |
+| Public Expose / investor presentation | Slides. The cover date is the presentation date, not the data date | Customer numbers and shareholders only |
+
 | Quarter in the sheet | Report date to look for | Notes |
 |---|---|---|
 | 2024Q4 | 31 Desember 2024 | Baseline: only 5 rows per bank |
@@ -118,6 +126,10 @@ usually called. Labels vary between banks, so read the hint as a guide, not an e
 from the December 2024 report.
 
 ## 6. Special cases
+
+**Conventional banks with a sharia unit (for example Bank Jago).** Include the sharia lines
+in loans, deposits, interest income and interest expense, so every number covers the whole
+bank. Mudharabah time deposits go in `deposits_time`. List the added lines in `notes`.
 
 **Bank Aladin Syariah (BANK).** It's a sharia bank, so the labels differ:
 

@@ -31,6 +31,7 @@ banks or by banks with strong standalone fundamentals?
 | 11 | Owner setup | Mac, about 5 hours per week. |
 | 12 | Working mode | Everything runs in Claude sessions; no laptop setup needed. Claude handles code, tests and git. The owner gives the fintech view in short feedback rounds, and Claude explains each piece in simple terms. |
 | 13 | Data entry | Claude reads the numbers from report PDFs the owner uploads; the owner verifies them against the PDF before they are committed. Replaces the original plan of typing by hand. |
+| 14 | Sharia units | If a conventional bank has a sharia unit (e.g. Bank Jago), its loans, deposits, interest income and interest expense all include the sharia lines, so every ratio covers the same whole bank. |
 
 ## 3. Banks in scope
 
