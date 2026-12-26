@@ -1,5 +1,5 @@
 bank,name,listed,sharia,ecosystem_backed,ecosystem_type,ecosystem_partner,is_benchmark,ownership_source_url,notes
-ARTO,PT Bank Jago Tbk,yes,no,yes,platform,GoTo,no,,Starting hypothesis: verify shareholder list in latest annual report
+ARTO,PT Bank Jago Tbk,yes,no,yes,platform,GoTo,no,https://www.jago.com/en/transparency/hubungan-investor/corporate-presentation/14,GoTo holds 21.4% (June 2026 presentation p.2) but is not the controlling shareholder
 BBYB,PT Bank Neo Commerce Tbk,yes,no,yes,fintech_lender,Akulaku,no,,Starting hypothesis: verify shareholder list in latest annual report
 BBHI,PT Allo Bank Indonesia Tbk,yes,no,yes,conglomerate,CT Corp,no,,Starting hypothesis: verify shareholder list in latest annual report
 AMAR,PT Bank Amar Indonesia Tbk,yes,no,no,,,no,,Starting hypothesis: verify shareholder list in latest annual report
