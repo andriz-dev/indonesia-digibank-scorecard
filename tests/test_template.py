@@ -40,10 +40,10 @@ def test_tiny_example_row_count():
     assert set(baseline["metric"]) == {"gross_loans"}
 
 
-def test_real_template_has_880_rows():
-    # 8 banks x 5 quarters x 21 metrics = 840, plus 8 banks x 5 baseline metrics = 40.
+def test_real_template_has_920_rows():
+    # 8 banks x 5 quarters x 22 metrics = 880, plus 8 banks x 5 baseline metrics = 40.
     rows = expected_rows(load_banks(), load_dictionary())
-    assert len(rows) == 880
+    assert len(rows) == 920
     assert not rows.duplicated(["bank", "quarter", "metric"]).any()
 
 

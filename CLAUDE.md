@@ -86,6 +86,8 @@ docs/PROJECT_PLAN.md.
 - Format change from 2026Q3 (POJK 18/2025): metric names never change; the printed label
   goes in reported_label, and the dictionary's label_from_2026q3 column records the mapping.
 - customers is context only: never scored.
+- kkr_pct (Kredit Kualitas Rendah; sharia: PKR) is context only: never scored. It is printed
+  from the 2026Q3 format onwards; where it is missing, use NOT_DISCLOSED.
 - Valuation (P/B, P/E, share prices) is out of scope by owner decision.
 - Benchmark banks (is_benchmark = yes, stretch phase) are shown for reference but EXCLUDED
   from peer normalization.

@@ -5,8 +5,9 @@ How numbers get from a bank's PDF into `data/raw/observations.csv`, one report a
 
 ## 1. What gets filled in
 
-- The file has **880 rows**, one per number. Rows are never added or deleted.
-- Each bank has **110 rows**: 21 numbers × 5 quarters, plus 5 baseline numbers for December 2024.
+- The file has **920 rows**, one per number. Rows are only added when the owner approves a new
+  metric, and never deleted.
+- Each bank has **115 rows**: 22 numbers × 5 quarters, plus 5 baseline numbers for December 2024.
 - Each number is stored with `source_url`, `source_page` and `reported_label`, so anyone can
   find it again. `notes` is used only when something needs explaining.
 
@@ -14,7 +15,7 @@ How numbers get from a bank's PDF into `data/raw/observations.csv`, one report a
 
 1. **Owner:** download the report PDF (section 3), upload it in the Claude session, and
    paste the link it came from.
-2. **Claude:** read the 21 numbers using the rules in sections 4 to 6, and show them in a table
+2. **Claude:** read the 22 numbers using the rules in sections 4 to 6, and show them in a table
    with the printed label and page number. Anything unclear is listed as a question.
 3. **Owner:** compare the table with the PDF (section 7) and reply with corrections or "confirmed".
 4. **Claude:** save the numbers, run the data check, and commit. Nothing is committed before
@@ -110,6 +111,7 @@ usually called. Labels vary between banks, so read the hint as a guide, not an e
 | car_pct | KPMM |
 | npl_gross_pct | NPL gross |
 | npl_net_pct | NPL net |
+| kkr_pct | Kredit Kualitas Rendah (KKR). Printed from the 2026Q3 format onwards; use NOT_DISCLOSED where it is missing |
 | roa_pct | ROA |
 | roe_pct | ROE |
 | nim_pct | NIM (conventional banks only) |
@@ -142,6 +144,7 @@ bank. Mudharabah time deposits go in `deposits_time`. List the added lines in `n
 | interest_income_ytd | Pendapatan dari penyaluran dana |
 | interest_expense_ytd | Bagi hasil untuk pemilik dana investasi |
 | npl_gross_pct / npl_net_pct | NPF gross / NPF net |
+| kkr_pct | Pembiayaan Kualitas Rendah (PKR) |
 | ldr_pct | FDR |
 | nom_pct | NOM (BANK has this row instead of nim_pct) |
 

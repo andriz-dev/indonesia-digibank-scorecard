@@ -228,7 +228,7 @@ def test_real_dictionary_is_valid(dictionary):
 
 def test_dictionary_counts(dictionary):
     entered = dictionary[dictionary["kind"] == "entered"]
-    assert len(entered) == 22
+    assert len(entered) == 23
     scored = dictionary[dictionary["direction"].isin(["higher", "lower", "band"])]
     assert set(scored["pillar"]) == {"growth", "funding", "profitability", "efficiency", "asset_quality", "capital"}
 
@@ -245,5 +245,5 @@ def test_progress_by_bank(blank):
     obs = fill(obs, "ARTO", "2026Q3", "cir_pct", "", notes="NOT_DISCLOSED")
     progress = progress_by_bank(obs)
     assert progress.loc["ARTO", "done"] == 2
-    assert progress.loc["ARTO", "total"] == 110  # 21 metrics x 5 quarters + 5 baseline rows
+    assert progress.loc["ARTO", "total"] == 115  # 22 metrics x 5 quarters + 5 baseline rows
     assert progress.loc["AMAR", "done"] == 0

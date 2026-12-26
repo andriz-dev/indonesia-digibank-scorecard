@@ -32,6 +32,7 @@ banks or by banks with strong standalone fundamentals?
 | 12 | Working mode | Everything runs in Claude sessions; no laptop setup needed. Claude handles code, tests and git. The owner gives the fintech view in short feedback rounds, and Claude explains each piece in simple terms. |
 | 13 | Data entry | Claude reads the numbers from report PDFs the owner uploads; the owner verifies them against the PDF before they are committed. Replaces the original plan of typing by hand. |
 | 14 | Sharia units | If a conventional bank has a sharia unit (e.g. Bank Jago), its loans, deposits, interest income and interest expense all include the sharia lines, so every ratio covers the same whole bank. |
+| 15 | KKR added as context | Kredit Kualitas Rendah (NPL + special mention + restructured loans still rated current) is collected and shown, but not scored: it is new in the 2026Q3 report format, so coverage across banks and quarters is uneven. |
 
 ## 3. Banks in scope
 
@@ -92,9 +93,9 @@ See `data/reference/metric_dictionary.csv` for the full metric list and
 **observations.csv** (one row per number):
 `bank | quarter | metric | value | unit | source_url | source_page | reported_label | notes`
 
-- 22 metrics are copied from reports (21 per bank: conventional banks skip `nom_pct`, the sharia
+- 23 metrics are copied from reports (22 per bank: conventional banks skip `nom_pct`, the sharia
   bank skips `nim_pct`).
-- 880 pre-filled rows: 8 banks × 5 quarters × 21 metrics, plus 40 baseline rows for 2024Q4.
+- 920 pre-filled rows: 8 banks × 5 quarters × 22 metrics, plus 40 baseline rows for 2024Q4.
 - Computed by code: deposits_total, loan/deposit/customer growth YoY, CASA ratio, cost of
   funds, cost of credit, coverage ratio, NIM equivalent (sharia), NIM for scoring.
 
