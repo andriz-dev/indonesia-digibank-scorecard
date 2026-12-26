@@ -32,7 +32,7 @@ Investor Relations → Laporan Keuangan**. OJK also hosts banks' published repor
 
 | Document | How to recognize it | Use |
 |---|---|---|
-| Laporan Publikasi Triwulanan | A few pages of plain tables, including a ratios table (KPMM, ROA, ROE, NIM, BOPO, LDR) | The main source |
+| Laporan Publikasi Triwulanan | One very large page or a few pages of plain tables, including a ratios table (KPMM, ROA, ROE, NIM, BOPO, LDR) | The main source. The bank may just call it "Laporan Keuangan" (Bank Jago does), so check for the ratios table, not the title |
 | Laporan Keuangan (full financial statements) | Often 100+ pages with notes ("Catatan atas Laporan Keuangan") | Rupiah figures, CAR and NPL; does not have the other ratios |
 | Public Expose / investor presentation | Slides. The cover date is the presentation date, not the data date | Customer numbers and shareholders only |
 
@@ -56,7 +56,8 @@ web.archive.org ("Save Page Now") so a copy survives if the bank reorganizes its
 1. **Bank-only figures.** Many reports have two columns: *Individual* (bank-only) and
    *Konsolidasian* (consolidated). Always use **Individual**. If there is only one column, use it.
 2. **Current period only.** Reports also show last year's numbers for comparison. Take the
-   column for the report's own date.
+   column for the report's own date. The second column can differ by table: in Jago's report
+   the balance sheet compares with last December, the income statement with last September.
 3. **Rupiah in millions, as printed.** Check the header says "dalam jutaan Rupiah". Copy the
    number without separators: `21.450.332` becomes `21450332`. If a report is in another unit,
    stop and resolve it before entering anything.
